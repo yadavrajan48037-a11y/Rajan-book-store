@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZERO TO FIRST CLIENT — पहला पेइंग क्लाइंट पाने का असली रोडमैप | RAJAN DESIGN.AI</title>
+  <meta name="description" content="बिना महँगे लैपटॉप और बिना फ़ेक एक्सपीरियंस के 30 दिनों में अपना पहला पेइंग क्लाइंट पाने का 50+ पेज का प्रैक्टिकल हिंदी/हिंग्लिश PDF रोडमैप। 80% OFF — ₹499 की ई-बुक आज सिर्फ़ ₹99 में।" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navyDeep: '#060D18',
+            navyBase: '#0A1628',
+            navyCard: '#0F1F36',
+            navyCardHover: '#132744',
+            gold: '#E0B04B',
+            goldHover: '#ECC163',
+            ink: '#F8FAFC',
+            slateMuted: '#94A3B8',
+            emeraldTrust: '#10B981'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Matte Dark Blue Styling */
+    html, body {
+      background-color: #060D18;
+      color: #F8FAFC;
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    p, li {
+      line-height: 1.68;
+    }
+
+    /* Subtle Matte Navy Card & Border Utilities */
+    .navy-card {
+      background-color: #0F1F36;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .navy-card-gold {
+      background-color: #0F1F36;
+      border: 1px solid rgba(224, 176, 75, 0.28);
+    }
+
+    .navy-card-hover {
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .navy-card-hover:hover {
+      border-color: rgba(224, 176, 75, 0.32);
+      background-color: #132744;
+    }
+
+    /* Sleek Realistic Book Frame Container */
+    .book-stage {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .book-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 6px 14px 14px 6px;
+      background-color: #0A1628;
+      overflow: hidden;
+      border: 1px solid rgba(224, 176, 75, 0.28);
+      box-shadow:
+        -12px 28px 56px rgba(2, 6, 14, 0.8),
+        -4px 10px 22px rgba(2, 6, 14, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Subtle Left Spine Crease Lighting */
+    .book-spine {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 22px;
+      z-index: 20;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.5) 0%,
+        rgba(255, 255, 255, 0.08) 28%,
+        rgba(0, 0, 0, 0.28) 56%,
+        rgba(255, 255, 255, 0.03) 76%,
+        transparent 100%
+      );
+    }
+
+    /* Subtle Paper Page Edges on Right */
+    .book-edge {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      right: -6px;
+      width: 6px;
+      border-radius: 0 3px 3px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #1E3250 0px,
+        #1E3250 1px,
+        #0D1B30 1px,
+        #0D1B30 2px
+      );
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-left: none;
+      z-index: -1;
+    }
+
+    /* Filter Tab Styling */
+    .filter-tab {
+      background-color: #0F1F36;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #94A3B8;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      color: #F8FAFC;
+      border-color: rgba(224, 176, 75, 0.35);
+    }
+
+    .filter-tab.active {
+      background-color: #E0B04B;
+      border-color: #E0B04B;
+      color: #060D18;
+      font-weight: 700;
+    }
+
+    /* Smooth FAQ Accordion */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+    }
+
+    .faq-item.open .faq-body {
+      max-height: 360px;
+      opacity: 1;
+    }
+
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+      color: #E0B04B;
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Sticky Bottom Bar */
+    #mobileStickyBar {
+      transform: translateY(100%);
+      transition: transform 0.28s ease;
+    }
+
+    #mobileStickyBar.visible {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="selection:bg-gold/25 selection:text-ink">
+
+  <!-- ==================== 1. TOP ANNOUNCEMENT BAR (80% OFF) ==================== -->
+  <div class="bg-[#0D1E38] border-b border-gold/25 text-center px-4 py-2.5">
+    <p class="text-xs sm:text-sm font-medium text-ink tracking-wide">
+      🔥 <span class="font-display font-bold text-gold">LAUNCH OFFER: 80% OFF</span> — ₹499 की ई-बुक आज सिर्फ़ <span class="font-display font-bold text-gold">₹99</span> में <span class="hidden sm:inline text-slateMuted mx-1.5">|</span> <span class="block sm:inline text-slateMuted sm:text-ink mt-0.5 sm:mt-0">Instant PDF Download</span>
+    </p>
+  </div>
+
+  <!-- ==================== 2. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-navyDeep/92 backdrop-blur-md border-b border-slate-400/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#" class="font-display font-extrabold tracking-tight text-ink text-base sm:text-lg flex items-center">
+        <span>RAJAN DESIGN</span><span class="text-gold">.</span><span>AI</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slateMuted">
+        <a href="#chapters" class="hover:text-ink transition-colors">चैप्टर्स</a>
+        <a href="#who-for" class="hover:text-ink transition-colors">क्या मिलेगा</a>
+        <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <a
+        href="https://rzp.io/rzp/1K1uxYFu"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-navyDeep font-bold text-xs sm:text-sm transition-colors"
+      >
+        <span>₹99 में खरीदें</span>
+        <span class="hidden sm:inline font-display text-[11px] bg-navyDeep/15 px-1.5 py-0.5 rounded">(80% OFF)</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 3. HERO SECTION ==================== -->
+    <section id="hero" class="relative bg-gradient-to-b from-navyBase via-navyDeep to-navyDeep pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-400/15">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Copy, Highlights, Pricing & CTA -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Field Guide Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navyCard border border-gold/25 text-[11px] sm:text-xs font-display font-semibold tracking-wider text-gold uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span>THE PRACTICAL FREELANCE FIELD GUIDE • 50+ PAGES PDF</span>
+            </div>
+
+            <!-- Strong Headline -->
+            <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-bold text-ink leading-[1.2] tracking-tight">
+              स्किल है, लेकिन <span class="text-gold">पहला पेइंग क्लाइंट</span> नहीं मिल रहा?
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg text-slateMuted max-w-2xl">
+              <strong class="text-ink font-semibold">ZERO TO FIRST CLIENT</strong> — बिना महँगे लैपटॉप और बिना फ़ेक एक्सपीरियंस के 30 दिनों में अपना पहला पेइंग क्लाइंट पाने का असली प्रैक्टिकल रोडमैप।
+            </p>
+
+            <!-- 4 Key Bullet Highlights -->
+            <ul class="space-y-3 pt-1 text-sm sm:text-base text-ink/90">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>बिना महँगे लैपटॉप या फ़ेक एक्सपीरियंस के 3 दमदार पोर्टफोलियो सैंपल बनाना</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Instagram, LinkedIn और Google Maps से रोज़ असली क्लाइंट्स ढूँढना</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>15+ कॉपी-पेस्ट DM, WhatsApp और ईमेल स्क्रिप्ट्स + 1-पेज प्रपोज़ल</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>30-दिन का देसी एक्शन प्लान और प्रैक्टिकल वर्कशीट्स</span>
+              </li>
+            </ul>
+
+            <!-- Hero Pricing Block with 80% OFF -->
+            <div class="navy-card-gold rounded-2xl p-5 sm:p-6 max-w-xl">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="font-display text-4xl sm:text-5xl font-extrabold text-ink">₹99</span>
+                <span class="font-display text-xl sm:text-2xl text-slateMuted line-through">₹499</span>
+                <span class="inline-flex items-center px-3 py-1 rounded-md bg-emeraldTrust/15 border border-emeraldTrust/35 text-emeraldTrust font-display font-extrabold text-xs sm:text-sm tracking-wide">
+                  80% OFF
+                </span>
+                <span class="text-xs sm:text-sm font-medium text-gold">
+                  आप ₹400 बचा रहे हैं
+                </span>
+              </div>
+
+              <!-- Primary CTA Button -->
+              <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                <a
+                  href="https://rzp.io/rzp/1K1uxYFu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gold hover:bg-goldHover text-navyDeep font-bold text-base transition-colors"
+                >
+                  <span>अभी खरीदें — ₹99 (80% OFF)</span>
+                  <span>→</span>
+                </a>
+                <a
+                  href="#chapters"
+                  class="inline-flex items-center justify-center gap-1.5 px-5 py-4 rounded-xl bg-navyBase hover:bg-navyCardHover text-ink font-medium text-sm border border-slate-400/20 transition-colors"
+                >
+                  <span>चैप्टर्स देखें ↓</span>
+                </a>
+              </div>
+
+              <!-- Trust Strip -->
+              <div class="mt-4 pt-3.5 border-t border-slate-400/15 flex items-start sm:items-center gap-2 text-xs text-slateMuted">
+                <svg class="w-4 h-4 text-emeraldTrust flex-shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                <span>Razorpay Secured • UPI / Card • पेमेंट के तुरंत बाद Instant Google Drive PDF</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Uploaded Cover Image (1000183126.png) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="book-stage">
+              <div class="book-frame">
+                <!-- Left Spine Crease -->
+                <div class="book-spine"></div>
+
+                <!-- Uploaded E-Book Cover Image -->
+                <img
+                  src="1000183126.png"
+                  alt="ZERO TO FIRST CLIENT — Pehla Paying Client Pane Ka Asli Roadmap by RAJAN DESIGN.AI"
+                  class="relative z-10 w-full h-full object-cover"
+                  onerror="this.style.display='none'; document.getElementById('coverFallback').classList.remove('hidden');"
+                />
+
+                <!-- Clean Navy/Gold Fallback if image file isn't in same folder yet -->
+                <div id="coverFallback" class="hidden absolute inset-0 z-0 p-7 pl-9 flex flex-col justify-between bg-navyBase text-center">
+                  <div>
+                    <div class="w-12 h-[2px] bg-gold mx-auto mb-4"></div>
+                    <p class="font-display text-[10px] tracking-[0.22em] uppercase text-slateMuted font-semibold">
+                      THE PRACTICAL FREELANCE FIELD GUIDE
+                    </p>
+                  </div>
+                  <div class="my-auto py-4">
+                    <h2 class="font-display text-4xl font-extrabold tracking-tight text-ink leading-[1.08]">
+                      ZERO TO<br /><span class="text-gold">FIRST CLIENT</span>
+                    </h2>
+                    <div class="w-16 h-[2px] bg-gold mx-auto my-5"></div>
+                    <p class="font-display text-sm text-ink/90 font-medium">
+                      Pehla Paying Client Pane Ka Asli Roadmap
+                    </p>
+                  </div>
+                  <div class="pt-4 border-t border-slate-400/15">
+                    <p class="font-display text-[11px] tracking-[0.2em] uppercase text-slateMuted font-semibold">
+                      BY <span class="text-ink">RAJAN DESIGN.AI</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subtle Paper Page Edges -->
+              <div class="book-edge"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE CHAPTERS & BONUSES SECTION ==================== -->
+    <section id="chapters" class="py-16 sm:py-24 border-b border-slate-400/15 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-display text-xs font-bold uppercase tracking-[0.18em] text-gold mb-2">COMPLETE CURRICULUM</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ink">अंदर के सभी 12 चैप्टर्स + 2 फ्री बोनस</h2>
+            <p class="text-sm sm:text-base text-slateMuted mt-1.5">कोई फालतू थ्योरी नहीं — हर चैप्टर में सीधा प्रैक्टिकल एक्शन।</p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2" id="chapterFilters">
+            <button type="button" data-filter="all" class="filter-tab active px-3.5 py-2 rounded-lg text-xs sm:text-sm">सभी</button>
+            <button type="button" data-filter="mindset" class="filter-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm">माइंडसेट व पोर्टफोलियो</button>
+            <button type="button" data-filter="clients" class="filter-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm">क्लाइंट व स्क्रिप्ट्स</button>
+            <button type="button" data-filter="bonus" class="filter-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm">बोनस</button>
+          </div>
+        </div>
+
+        <!-- Chapters Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="chapterGrid">
+          <!-- CH 01 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="mindset">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 01</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">अच्छा काम करने के बाद भी क्लाइंट क्यों नहीं मिलता?</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">पहला कड़वा सच और 3-पिलर नियम</p>
+            </div>
+          </div>
+
+          <!-- CH 02 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="mindset">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 02</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">"मैं सब कुछ कर दूँगा" बोलना आज ही बंद करो</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">अपनी 1 पक्की सर्विस और ऑफर चुनना</p>
+            </div>
+          </div>
+
+          <!-- CH 03 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="mindset">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 03</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">क्लाइंट नहीं है, तो पोर्टफोलियो कहाँ से लाएँ?</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">बिना क्लाइंट के 3 दमदार सैंपल बनाना</p>
+            </div>
+          </div>
+
+          <!-- CH 04 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="mindset">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 04</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">असली क्लाइंट्स कहाँ छिपे बैठे हैं?</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">Instagram, LinkedIn और Google Maps का सही इस्तेमाल</p>
+            </div>
+          </div>
+
+          <!-- CH 05 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="clients">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 05</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">तुक्का नहीं, सिस्टम लगाओ</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">रोज़ सिर्फ़ 45 मिनट में नए क्लाइंट्स ढूँढने का तरीका</p>
+            </div>
+          </div>
+
+          <!-- CH 06 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="clients">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 06</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">ऐसे मैसेज लिखो जिन्हें लोग इग्नोर न कर पाएँ</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">असली DM, WhatsApp और ईमेल स्क्रिप्ट्स</p>
+            </div>
+          </div>
+
+          <!-- CH 07 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="clients">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 07</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">क्लाइंट ने कॉल पर बुलाया — अब क्या बोलना है?</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">डर हटाने की चेकलिस्ट और सही सवाल</p>
+            </div>
+          </div>
+
+          <!-- CH 08 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="clients">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 08</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">पैसे कितने माँगें? कम बोलें या ज़्यादा?</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">पहली प्राइसिंग, 50% एडवांस और पेमेंट नियम</p>
+            </div>
+          </div>
+
+          <!-- CH 09 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="clients">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 09</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">1-पेज का ऐसा प्रपोज़ल जिसे देखकर क्लाइंट 'हाँ' बोले</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">रेडीमेड कॉपी-पेस्ट प्रपोज़ल टेम्पलेट</p>
+            </div>
+          </div>
+
+          <!-- CH 10 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="clients">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 10</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">जब क्लाइंट बोले "महँगा है" या चुप हो जाए</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">फ़ॉलो-अप और इज़्ज़त से डील संभालना</p>
+            </div>
+          </div>
+
+          <!-- CH 11 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="clients">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 11</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">एक क्लाइंट से चार नए क्लाइंट कैसे निकलवाएँ?</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">प्रोफेशनल डिलीवरी, रिव्यू और रेफ़रल सिस्टम</p>
+            </div>
+          </div>
+
+          <!-- CH 12 -->
+          <div class="chapter-card navy-card navy-card-hover rounded-xl p-5 flex items-start gap-4" data-group="clients">
+            <span class="font-display text-xs font-bold text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-md flex-shrink-0">CH 12</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">आपका 30 दिन का देसी एक्शन प्लान</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">दिन 1 से दिन 30 तक का पूरा रोडमैप + वर्कशीट्स</p>
+            </div>
+          </div>
+
+          <!-- BONUS 1 -->
+          <div class="chapter-card rounded-xl p-5 flex items-start gap-4 bg-[#122238] border border-gold/35" data-group="bonus">
+            <span class="font-display text-[11px] font-extrabold text-navyDeep bg-gold px-2.5 py-1 rounded-md flex-shrink-0">BONUS 1</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">मुख्य प्लेटफ़ॉर्म्स + 6 ज़रूरी नियम</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">सही प्लेटफ़ॉर्म पर काम पाने और रिजेक्शन से बचने के नियम (फ्री बोनस)</p>
+            </div>
+          </div>
+
+          <!-- BONUS 2 -->
+          <div class="chapter-card rounded-xl p-5 flex items-start gap-4 bg-[#122238] border border-gold/35" data-group="bonus">
+            <span class="font-display text-[11px] font-extrabold text-navyDeep bg-gold px-2.5 py-1 rounded-md flex-shrink-0">BONUS 2</span>
+            <div>
+              <h3 class="font-semibold text-ink text-base">15 कॉपी-पेस्ट मैसेज स्क्रिप्ट्स</h3>
+              <p class="text-xs sm:text-sm text-slateMuted mt-1">DM, WhatsApp, ईमेल और फ़ॉलो-अप के लिए तैयार मैसेज बैंक (फ्री बोनस)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. WHO IS THIS FOR SECTION ==================== -->
+    <section id="who-for" class="py-16 sm:py-24 bg-navyBase/50 border-b border-slate-400/15 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.18em] text-gold mb-2">WHO IS THIS FOR</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink">यह ई-बुक किसके लिए बनाई गई है?</h2>
+          <p class="text-sm sm:text-base text-slateMuted mt-1.5">अगर आप इनमें से किसी एक कैटेगरी में आते हैं, तो यह 50+ पेज की गाइड आपके लिए ही है।</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1 -->
+          <div class="navy-card navy-card-hover rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-navyDeep border border-gold/25 flex items-center justify-center text-gold mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-ink mb-1.5">Video Editors</h3>
+            <p class="text-sm text-slateMuted">जो Reels, Shorts या YouTube वीडियो एडिट करते हैं और पहले पेइंग क्रिएटर/ब्रांड क्लाइंट की तलाश में हैं।</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="navy-card navy-card-hover rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-navyDeep border border-gold/25 flex items-center justify-center text-gold mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-ink mb-1.5">Graphic & Thumbnail Designers</h3>
+            <p class="text-sm text-slateMuted">जो YouTube थंबनेल, पोस्टर या सोशल मीडिया डिज़ाइन बनाते हैं लेकिन सही दाम पर क्लाइंट नहीं मिल रहा।</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="navy-card navy-card-hover rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-navyDeep border border-gold/25 flex items-center justify-center text-gold mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-ink mb-1.5">Beginners Without Portfolio</h3>
+            <p class="text-sm text-slateMuted">जिनके पास अभी एक भी पुराना क्लाइंट नहीं है और समझ नहीं आ रहा कि पहला सैंपल और पोर्टफोलियो कैसे बनाएँ।</p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="navy-card navy-card-hover rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-navyDeep border border-gold/25 flex items-center justify-center text-gold mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-ink mb-1.5">Students Wanting Income</h3>
+            <p class="text-sm text-slateMuted">जो कॉलेज या पढ़ाई के साथ रोज़ 45–60 मिनट देकर अपनी पहली असली फ्रीलांस कमाई शुरू करना चाहते हैं।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PRICING & GUARANTEE BOX (80% OFF BREAKDOWN) ==================== -->
+    <section id="pricing" class="py-16 sm:py-24 border-b border-slate-400/15 reveal">
+      <div class="max-w-xl mx-auto px-4 sm:px-6">
+        <div class="navy-card-gold rounded-2xl p-7 sm:p-10 shadow-2xl shadow-black/40">
+          <!-- Top Badge Row -->
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="font-display text-xs font-bold uppercase tracking-widest text-gold">COMPLETE DIGITAL EDITION</span>
+            <span class="px-3 py-1 rounded-md bg-emeraldTrust/15 border border-emeraldTrust/35 text-emeraldTrust font-display font-extrabold text-xs">
+              80% OFF
+            </span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink">ZERO TO FIRST CLIENT — Complete Edition</h2>
+
+          <!-- Clear Price Breakdown Table -->
+          <div class="mt-6 rounded-xl bg-navyDeep/80 border border-slate-400/15 p-4 space-y-2.5 text-sm">
+            <div class="flex items-center justify-between text-slateMuted">
+              <span>असली कीमत (Original Price)</span>
+              <span class="font-display line-through">₹499</span>
+            </div>
+            <div class="flex items-center justify-between text-emeraldTrust font-medium">
+              <span>लॉन्च डिस्काउंट (80% OFF)</span>
+              <span class="font-display font-bold">- ₹400</span>
+            </div>
+            <div class="pt-2.5 border-t border-slate-400/15 flex items-center justify-between">
+              <span class="font-bold text-ink text-base">आज की फ़ाइनल कीमत</span>
+              <span class="font-display text-3xl font-extrabold text-gold">₹99</span>
+            </div>
+          </div>
+
+          <!-- Included Checklist -->
+          <ul class="py-6 space-y-3 text-sm sm:text-base text-ink/90">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emeraldTrust flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>50+ पेज की पूरी प्रैक्टिकल PDF गाइड (हिंदी / हिंग्लिश)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emeraldTrust flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>सभी 12 चैप्टर्स + 2 फ्री बोनस + 15+ कॉपी-पेस्ट स्क्रिप्ट्स</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emeraldTrust flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Razorpay पेमेंट होते ही Google Drive पर तुरंत PDF डिलीवरी</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-emeraldTrust flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>लाइफटाइम एक्सेस — मोबाइल या लैपटॉप पर कभी भी पढ़ें और प्रिंट करें</span>
+            </li>
+          </ul>
+
+          <!-- Full-Width Gold CTA -->
+          <a
+            href="https://rzp.io/rzp/1K1uxYFu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center px-6 py-4 rounded-xl bg-gold hover:bg-goldHover text-navyDeep font-bold text-base sm:text-lg transition-colors"
+          >
+            अभी खरीदें — ₹99 (80% OFF) →
+          </a>
+
+          <!-- Reassurance & Support -->
+          <p class="mt-5 text-center text-xs text-slateMuted leading-relaxed">
+            100% सुरक्षित पेमेंट (Razorpay द्वारा सत्यापित) • किसी भी मदद के लिए:
+            <a href="mailto:yadavrajan48037@gmail.com" class="text-ink underline underline-offset-2">yadavrajan48037@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. INTERACTIVE FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-16 sm:py-24 reveal">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="mb-10">
+          <p class="font-display text-xs font-bold uppercase tracking-[0.18em] text-gold mb-2">FAQ</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink">अक्सर पूछे जाने वाले सवाल</h2>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <!-- FAQ 1 -->
+          <div class="faq-item navy-card rounded-xl">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-ink text-sm sm:text-base">
+              <span>पेमेंट के बाद ई-बुक कैसे मिलेगी?</span>
+              <span class="faq-plus text-slateMuted text-xl font-normal transition-transform duration-200 flex-shrink-0">+</span>
+            </button>
+            <div class="faq-body px-5">
+              <p class="pb-4 text-sm text-slateMuted">
+                Razorpay पर ₹99 का पेमेंट सफल होते ही स्क्रीन अपने आप Google Drive के PDF लिंक पर रीडायरेक्ट हो जाएगी। आप तुरंत पूरी 50+ पेज की ई-बुक खोल और डाउनलोड कर सकते हैं।
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item navy-card rounded-xl">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-ink text-sm sm:text-base">
+              <span>क्या यह मोबाइल पर पढ़ी जा सकती है?</span>
+              <span class="faq-plus text-slateMuted text-xl font-normal transition-transform duration-200 flex-shrink-0">+</span>
+            </button>
+            <div class="faq-body px-5">
+              <p class="pb-4 text-sm text-slateMuted">
+                हाँ, बिल्कुल! यह हाई-क्वालिटी PDF फ़ॉर्मेट में है जिसे आप अपने फ़ोन, टैबलेट या लैपटॉप पर आराम से पढ़, ज़ूम, डाउनलोड और प्रिंट कर सकते हैं।
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item navy-card rounded-xl">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-ink text-sm sm:text-base">
+              <span>क्या कोई हिडन चार्ज है?</span>
+              <span class="faq-plus text-slateMuted text-xl font-normal transition-transform duration-200 flex-shrink-0">+</span>
+            </button>
+            <div class="faq-body px-5">
+              <p class="pb-4 text-sm text-slateMuted">
+                नहीं, कोई भी हिडन चार्ज या मासिक सब्सक्रिप्शन नहीं है। यह सिर्फ़ एक बार का ₹99 पेमेंट है, जिसके बाद ई-बुक का एक्सेस हमेशा के लिए आपका हो जाता है।
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item navy-card rounded-xl">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-ink text-sm sm:text-base">
+              <span>डाउनलोड में दिक्कत आए तो क्या करें?</span>
+              <span class="faq-plus text-slateMuted text-xl font-normal transition-transform duration-200 flex-shrink-0">+</span>
+            </button>
+            <div class="faq-body px-5">
+              <p class="pb-4 text-sm text-slateMuted">
+                अगर पेमेंट के बाद किसी नेटवर्क दिक्कत से PDF न खुले, तो बस अपने पेमेंट की रसीद या स्क्रीनशॉट <strong class="text-ink">yadavrajan48037@gmail.com</strong> पर ईमेल कर दें — 24 घंटे के भीतर आपको सीधे PDF भेज दी जाएगी।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="border-t border-slate-400/15 bg-navyDeep pt-10 pb-24 md:pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slateMuted">
+      <div>
+        <p class="font-display font-bold text-ink text-sm">© 2026 RAJAN DESIGN<span class="text-gold">.</span>AI</p>
+        <p class="mt-1">Support: <a href="mailto:yadavrajan48037@gmail.com" class="text-ink hover:underline">yadavrajan48037@gmail.com</a></p>
+      </div>
+      <p class="max-w-md sm:text-right">
+        यह एक डिजिटल PDF ई-बुक है जिसका एक्सेस पेमेंट के तुरंत बाद मिलता है; इसलिए सभी सेल्स फ़ाइनल और नॉन-रिफ़ंडेबल हैं।
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE STICKY BOTTOM BAR ==================== -->
+  <div id="mobileStickyBar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-navyBase/95 backdrop-blur-md border-t border-gold/25 px-4 py-3">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-base font-extrabold text-ink">₹99</span>
+          <span class="font-display text-xs text-slateMuted line-through">₹499</span>
+          <span class="font-display text-[10px] font-bold px-1.5 py-0.5 rounded bg-emeraldTrust/15 text-emeraldTrust border border-emeraldTrust/30">80% OFF</span>
+        </div>
+        <p class="text-[11px] text-slateMuted">Razorpay • Instant PDF</p>
+      </div>
+      <a
+        href="https://rzp.io/rzp/1K1uxYFu"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-gold hover:bg-goldHover text-navyDeep font-bold text-sm transition-colors"
+      >
+        अभी खरीदें →
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+  <script>
+    // 1. Chapter Filter Tabs
+    const filterButtons = document.querySelectorAll('#chapterFilters .filter-tab');
+    const chapterCards = document.querySelectorAll('#chapterGrid .chapter-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        chapterCards.forEach((card) => {
+          const group = card.getAttribute('data-group');
+          if (selected === 'all' || group === selected) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 2. FAQ Accordion Toggle
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    // 3. Mobile Sticky Bottom Bar (Shows after scrolling past Hero)
+    const heroEl = document.getElementById('hero');
+    const stickyBar = document.getElementById('mobileStickyBar');
+
+    function toggleStickyBar() {
+      if (!heroEl || !stickyBar) return;
+      const heroBottom = heroEl.getBoundingClientRect().bottom;
+      if (heroBottom < 60) {
+        stickyBar.classList.add('visible');
+      } else {
+        stickyBar.classList.remove('visible');
+      }
+    }
+
+    window.addEventListener('scroll', toggleStickyBar, { passive: true });
+    toggleStickyBar();
+
+    // 4. Subtle Scroll Fade-In Reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
